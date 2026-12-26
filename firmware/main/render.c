@@ -8,6 +8,8 @@
 #include "rb_screen.h"
 #include "ui/gfx.h"
 
+#include "esp_timer.h"
+
 #include <stdio.h>
 
 #define COL_BG      RBGFX_RGB(6, 8, 22)
@@ -131,12 +133,16 @@ static void draw_panel(rbgfx_t *gx, const game_t *g, const char *title,
     }
 }
 
-void render_frame(const game_t *g, const render_stats_t *st)
+void render_frame(const game_t *g, const render_stats_t *st,
+                  render_timing_t *t)
 {
     rbgfx_t *gx = &s_disp.gfx;
     char line[32];
+    int64_t t0;
+    int64_t t1;
 
     bsp_display_lock();
+    t0 = esp_timer_get_time();
     rbgfx_fill(gx, COL_BG);
 
     switch (g->phase) {
@@ -180,6 +186,9 @@ void render_frame(const game_t *g, const render_stats_t *st)
         break;
     }
 
+    t1 = esp_timer_get_time();
     (void)rbgfx_flush(gx);
+    t->draw_us = (uint32_t)(t1 - t0);
+    t->flush_us = (uint32_t)(esp_timer_get_time() - t1);
     bsp_display_unlock();
 }

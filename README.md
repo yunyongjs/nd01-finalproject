@@ -13,10 +13,12 @@ Repo นี้เก็บส่วน **Hardware / Software ของเกม*
 
 ## สถานะ
 
-- [x] Firmware เกมตั้งต้น build ผ่านด้วย ESP-IDF v6.1 (`nd01_game.bin` ~327 KB, พาร์ทิชันเหลือ 68%)
+- [x] Firmware เกมตั้งต้น build ผ่านด้วย ESP-IDF v6.1 (`nd01_game.bin` ~314 KB, พาร์ทิชันเหลือ 69%)
 - [x] Host tests ของกติกาเกม + ตัวจำแนกท่าทาง ผ่าน
 - [x] สคริปต์ deploy + VS Code tasks
-- [ ] Flash ลงบอร์ดจริงและบันทึก FPS / heap จาก serial log
+- [x] Flash ลงบอร์ดจริงและบันทึก FPS / heap จาก serial log ([docs/evidence/](docs/evidence/))
+- [x] ปรับให้ได้ ≥ 30 FPS: 17.8 → **33.3 FPS** (เฟรมละ ~27 ms) — ดู [docs/software.md › ประสิทธิภาพ](docs/software.md#ประสิทธิภาพ-fps)
+- [x] ทดสอบ FPS ตอนเล่นจริง: 33.3 FPS ตลอด, เฟรมแย่สุด 28.3 ms
 - [ ] แทน heuristic ใน `gesture_classify()` ด้วยโมเดลจาก Mini-Project 2
 - [ ] ออกแบบเกมจริงของโครงการ (แก้ `game.c` / `render.c`)
 - [ ] เอกสารข้อเสนอโครงการ

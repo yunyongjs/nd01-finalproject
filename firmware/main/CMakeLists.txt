@@ -28,6 +28,13 @@ endif()
 
 file(GLOB APP_SRCS "${CMAKE_CURRENT_SOURCE_DIR}/*.c")
 file(GLOB BOARD_SRCS "${BOARD_DIR}/*.c")
+# main/ws28p_lcd.c is a faster copy of the ws28p ST7789 driver (80 MHz SPI,
+# ping-pong DMA). Use it instead of the workshop's st7789.c on that board.
+if(BOARD STREQUAL "ws28p")
+    list(FILTER BOARD_SRCS EXCLUDE REGEX ".*/st7789\\.c$")
+else()
+    list(FILTER APP_SRCS EXCLUDE REGEX ".*/ws28p_lcd\\.c$")
+endif()
 file(GLOB LAB_COMMON_SRCS "${LAB_COMMON}/*.c")   # lab_beep (sound) + helpers
 set(PORT_SRCS
     "${WS_ROOT}/ports/esp_idf.c"

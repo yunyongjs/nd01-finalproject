@@ -78,6 +78,9 @@ static void game_task(void *arg)
     int64_t win_start = esp_timer_get_time();
     int64_t busy_us = 0;
     int64_t worst_us = 0;
+    int64_t draw_us = 0;
+    int64_t flush_us = 0;
+    render_timing_t rt;
     uint32_t frames = 0;
 
     (void)arg;
@@ -97,10 +100,12 @@ static void game_task(void *arg)
         st.imu_live = tilt.live;
 
         push_sfx(game_tick(&game, tilt.ax));
-        render_frame(&game, &st);
+        render_frame(&game, &st, &rt);
 
         dt = esp_timer_get_time() - t0;
         busy_us += dt;
+        draw_us += rt.draw_us;
+        flush_us += rt.flush_us;
         if (dt > worst_us) {
             worst_us = dt;
         }
@@ -112,9 +117,12 @@ static void game_task(void *arg)
             st.fps_x10 = (uint16_t)((int64_t)frames * 10000000 / span);
             ESP_LOGI(TAG,
                      "fps=%u.%u frame_avg=%lldus frame_max=%lldus "
+                     "draw=%lldus flush=%lldus "
                      "heap=%u psram=%u imu=%s gesture=%s",
                      st.fps_x10 / 10u, st.fps_x10 % 10u,
                      (long long)(busy_us / frames), (long long)worst_us,
+                     (long long)(draw_us / frames),
+                     (long long)(flush_us / frames),
                      (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
                      (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),
                      tilt.live ? "live" : "sim",
@@ -122,6 +130,8 @@ static void game_task(void *arg)
             win_start = t0;
             busy_us = 0;
             worst_us = 0;
+            draw_us = 0;
+            flush_us = 0;
             frames = 0;
         }
 
