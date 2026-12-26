@@ -1,0 +1,6 @@
+# Waveshare ESP32-S3-Touch-LCD-2.8 (ws28p) — octal PSRAM holds the LCD framebuffer.
+# Same as the workshop rtos-labs defaults.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y

@@ -1,0 +1,4 @@
+[submodule "third_party/firmware-esp32-s3-workshop"]
+	path = third_party/firmware-esp32-s3-workshop
+	url = https://github.com/drsanti/firmware-esp32-s3-workshop.git
+	shallow = true

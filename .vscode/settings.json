@@ -1,0 +1,17 @@
+{
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/firmware/build/compile_commands.json",
+  "files.associations": { "*.h": "c" },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/__pycache__": true
+  },
+  "search.exclude": {
+    "firmware/build": true,
+    "firmware/build-host": true,
+    "third_party": true
+  },
+  "files.watcherExclude": {
+    "**/firmware/build/**": true,
+    "**/third_party/**": true
+  }
+}

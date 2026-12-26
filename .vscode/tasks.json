@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "WS28P: Build",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/deploy.sh build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "WS28P: Build + Flash",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/deploy.sh flash",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "WS28P: Build + Flash + Monitor",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/deploy.sh all",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "WS28P: Monitor",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/deploy.sh monitor",
+      "problemMatcher": []
+    },
+    {
+      "label": "WS28P: Full clean",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/deploy.sh clean",
+      "problemMatcher": []
+    },
+    {
+      "label": "Host: game tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/test_host.sh",
+      "group": "test",
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
