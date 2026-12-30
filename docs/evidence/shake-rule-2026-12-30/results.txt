@@ -1,0 +1,7 @@
+rule: 25 samples, limit 5.0 m/s^2; limit that catches every shake: 1.973
+gesture  n  detected  at_low_limit  median    min    max
+shake   30        16            30    7.62   1.97  16.31
+run     30         0             0    0.74   0.41   0.98
+lift    30         0            16    2.10   1.04   3.30
+walk    30         0             0    0.50   0.28   0.93
+idle    30         0             0    0.03   0.00   0.05
